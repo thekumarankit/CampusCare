@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Issue - Campus Care</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../css/report.css">
+</head>
+
+<body>
+    <div class="main-layout">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="container nav-container">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-building-circle-check"></i> Campus Care
+                </a>
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <div class="nav-links" id="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="report.html" class="nav-link active">Report Issue</a>
+                    <a href="track.html" class="nav-link">Track Status</a>
+                </div>
+                <div class="user-profile" id="user-profile">
+                    <div class="user-info">
+                        <span>Hi, Student</span>
+                        <img src="https://ui-avatars.com/api/?name=Student&background=random" alt="Profile"
+                            class="user-img">
+                    </div>
+                    <div class="dropdown-menu" id="profile-dropdown">
+                        <a href="#"><i class="fas fa-user-circle"></i> My Profile</a>
+                        <a href="#"><i class="fas fa-key"></i> Change Password</a>
+                        <a href="login.html" class="text-danger"><i class="fas fa-sign-out-alt"></i> Log Out</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="container main-content-pt">
+            <div class="card report-card">
+                <div class="card-header">
+                    <h2 class="card-title">Report a New Issue</h2>
+                    <p class="text-muted report-subtitle">Please provide details about the problem you
+                        are facing.</p>
+                </div>
+
+                <form id="report-form">
+                    <div class="form-group">
+                        <label class="form-label">Issue Title</label>
+                        <input type="text" class="form-control" id="issue-title"
+                            placeholder="e.g. Leaking Tap in Room 302" required>
+                    </div>
+
+                    <div class="dashboard-grid report-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                        <div class="form-group">
+                            <label class="form-label">Category</label>
+                            <select class="form-control" id="issue-category" required>
+                                <option value="" disabled selected>Select Category</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Cleaning">Cleaning</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Floor</label>
+                            <select class="form-control" id="issue-floor" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="1">1st Floor</option>
+                                <option value="2">2nd Floor</option>
+                                <option value="3">3rd Floor</option>
+                                <option value="4">4th Floor</option>
+                                <option value="5">5th Floor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Room Number</label>
+                            <input type="text" class="form-control" id="room-number" placeholder="e.g. A-302" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="issue-desc" rows="4"
+                            placeholder="Describe the issue in detail..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Upload Photo (Optional)</label>
+                        <div class="file-upload-wrapper">
+                            <i class="fas fa-cloud-upload-alt file-upload-icon"></i>
+                            <span class="text-muted">Click to upload or drag and drop</span>
+                            <input type="file" class="file-input-hidden">
+                        </div>
+                    </div>
+
+                    <div class="submit-container">
+                        <button type="submit" class="btn btn-primary submit-btn-large">
+                            Submit Report
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/report.js"></script>
+</body>
+
+</html>

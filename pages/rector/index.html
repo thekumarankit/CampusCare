@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warden Dashboard - Campus Care</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .stats-grid {
+            margin-bottom: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-layout">
+        <!-- Navbar -->
+        <nav class="navbar" style="background: white; border-bottom: 3px solid var(--primary-color);">
+            <div class="container nav-container">
+                <a href="#" class="logo">
+                    <i class="fas fa-user-shield"></i> Warden Portal
+                </a>
+                <div class="user-profile">
+                    <span>Active Warden <strong id="rector-floor-display" style="color: var(--primary-color);"></strong></span>
+                    <img src="https://ui-avatars.com/api/?name=Warden&background=0D8ABC&color=fff" alt="Profile"
+                        class="user-img">
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="container" style="padding-top: 3rem;">
+            <!-- Stats -->
+            <div class="dashboard-grid stats-grid" id="warden-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-total">0</div>
+                    <div class="stat-label">Total Issues</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-pending" style="color: var(--warning-color);">0</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-progress" style="color: #2563eb;">0</div>
+                    <div class="stat-label">In Progress</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-resolved" style="color: var(--success-color);">0</div>
+                    <div class="stat-label">Resolved</div>
+                </div>
+            </div>
+
+            <!-- Issues Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Issue Reports</h2>
+                </div>
+
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Issue Details</th>
+                                <th>Category</th>
+                                <th>Current Status</th>
+                                <th>Update Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="warden-issues-list">
+                            <!-- Dynamic Content -->
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                                    Loading dashboard data...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/main.js"></script>
+</body>
+
+</html>

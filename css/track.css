@@ -1,0 +1,17 @@
+/* Extracted Inline Styles for Track Status */
+.track-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.track-total-badge {
+    background: var(--background-color);
+    color: var(--text-main);
+}
+
+.track-empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-muted);
+}

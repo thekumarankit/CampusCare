@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Campus Care</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .stats-grid {
+            margin-bottom: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .admin-section {
+            margin-bottom: 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .admin-section h3 {
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background-color: #0c759f;
+        }
+
+        /* Rector List Styles */
+        .rector-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .rector-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .rector-item:last-child {
+            border-bottom: none;
+        }
+
+        .rector-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .rector-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .rector-floor {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .btn-remove {
+            color: #dc3545;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .btn-remove:hover {
+            color: #bd2130;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-layout">
+        <!-- Navbar -->
+        <nav class="navbar" style="background: white; border-bottom: 3px solid var(--primary-color);">
+            <div class="container nav-container">
+                <a href="#" class="logo">
+                     <i class="fas fa-crown"></i> Admin Portal
+                </a>
+                <div class="user-profile">
+                    <span>Admin User</span>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=0D8ABC&color=fff" alt="Profile"
+                        class="user-img" id="user-profile">
+                     <div class="dropdown-menu" id="profile-dropdown">
+                        <a href="../student/login.html" class="dropdown-item">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="container" style="padding-top: 3rem;">
+            <!-- Stats -->
+            <div class="dashboard-grid stats-grid" id="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-total">0</div>
+                    <div class="stat-label">Total Issues</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-pending" style="color: var(--warning-color);">0</div>
+                    <div class="stat-label">Pending Issues</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-rectors" style="color: #2563eb;">0</div>
+                    <div class="stat-label">Assigned Rectors</div>
+                </div>
+            </div>
+
+            <!-- Manage Rectors Section -->
+            <div class="admin-section">
+                <h3><i class="fas fa-users-cog"></i> Manage Rectors</h3>
+                <div class="dashboard-grid">
+                    <!-- Assign Form -->
+                    <div>
+                        <h4>Assign New Rector</h4>
+                        <form id="assign-rector-form" style="margin-top: 1rem;">
+                            <div class="form-group">
+                                <label for="rector-name">Rector Name</label>
+                                <input type="text" id="rector-name" required placeholder="e.g., John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="rector-floor">Assigned Floor</label>
+                                <select id="rector-floor" required>
+                                    <option value="" disabled selected>Select a floor</option>
+                                    <option value="1">1st Floor</option>
+                                    <option value="2">2nd Floor</option>
+                                    <option value="3">3rd Floor</option>
+                                    <option value="4">4th Floor</option>
+                                    <option value="5">5th Floor</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-primary">Assign Rector</button>
+                        </form>
+                    </div>
+
+                    <!-- Current Rectors List -->
+                    <div>
+                        <h4>Current Assignments</h4>
+                        <ul class="rector-list" id="rector-list-container">
+                             <li style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                                Loading rectors...
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Issues Table -->
+            <div class="card">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2 class="card-title"><i class="fas fa-clipboard-list"></i> All Issue Reports (Global)</h2>
+                    <div>
+                         <select id="issue-floor-filter" style="padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc;">
+                            <option value="all">All Floors</option>
+                            <option value="1">1st Floor</option>
+                            <option value="2">2nd Floor</option>
+                            <option value="3">3rd Floor</option>
+                            <option value="4">4th Floor</option>
+                            <option value="5">5th Floor</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Issue Details</th>
+                                <th>Category</th>
+                                <th>Floor & Room</th>
+                                <th>Status</th>
+                                <th>Reported By</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-issues-list">
+                            <!-- Dynamic Content -->
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                                    Loading dashboard data...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/admin.js"></script>
+</body>
+
+</html>

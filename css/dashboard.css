@@ -1,0 +1,41 @@
+/* Extracted Inline Styles for Dashboard */
+.dashboard-card-full {
+    grid-column: 1 / -1;
+}
+
+.dashboard-stats-wrapper {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    padding: 1rem 0;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.stat-primary {
+    color: var(--primary-color);
+}
+
+.stat-warning {
+    color: var(--warning-color);
+}
+
+.stat-success {
+    color: var(--success-color);
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.btn-secondary-custom {
+    background-color: #e5e7eb;
+    color: var(--text-main);
+}

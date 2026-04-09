@@ -1,0 +1,19 @@
+/* Extracted Inline Styles for Report Issue */
+.report-card {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.report-subtitle {
+    font-size: 0.9rem;
+}
+
+.report-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 0;
+}
+
+.submit-btn-large {
+    padding: 0.75rem 3rem;
+}
